@@ -1,0 +1,240 @@
+{
+  "experiment": {
+    "seed": 42,
+    "per_scenario": 20,
+    "events_per_variant": 100,
+    "dataset": "synthetic"
+  },
+  "variants": {
+    "decentralized": {
+      "events": 100,
+      "confusion_matrix": {
+        "TP": 60,
+        "TN": 20,
+        "FP": 20,
+        "FN": 0
+      },
+      "anomaly_accuracy": 0.8,
+      "precision": 0.75,
+      "recall_detection_rate": 1.0,
+      "false_alarms": 20,
+      "false_positive_rate": 0.5,
+      "threat_classification_accuracy_on_true_incidents": 1.0,
+      "response_ms_mean": 0.0312,
+      "response_ms_median": 0.0203,
+      "messages_total": 400,
+      "messages_per_event": 4,
+      "bytes_total": 51103,
+      "bytes_per_event": 511.03,
+      "graceful_fallback_rate": 1.0,
+      "containment_time_ms": null,
+      "containment_reason": "No containment was executed; all recommendations require human approval.",
+      "by_scenario": {
+        "communication_failure": {
+          "events": 20,
+          "detected": 20
+        },
+        "false_alarm": {
+          "events": 20,
+          "detected": 20
+        },
+        "normal": {
+          "events": 20,
+          "detected": 0
+        },
+        "sensor_fault": {
+          "events": 20,
+          "detected": 20
+        },
+        "traffic_spike": {
+          "events": 20,
+          "detected": 20
+        }
+      }
+    },
+    "centralized": {
+      "events": 100,
+      "confusion_matrix": {
+        "TP": 60,
+        "TN": 20,
+        "FP": 20,
+        "FN": 0
+      },
+      "anomaly_accuracy": 0.8,
+      "precision": 0.75,
+      "recall_detection_rate": 1.0,
+      "false_alarms": 20,
+      "false_positive_rate": 0.5,
+      "threat_classification_accuracy_on_true_incidents": 1.0,
+      "response_ms_mean": 0.0338,
+      "response_ms_median": 0.0279,
+      "messages_total": 800,
+      "messages_per_event": 8,
+      "bytes_total": 68903,
+      "bytes_per_event": 689.03,
+      "graceful_fallback_rate": 1.0,
+      "containment_time_ms": null,
+      "containment_reason": "No containment was executed; all recommendations require human approval.",
+      "by_scenario": {
+        "communication_failure": {
+          "events": 20,
+          "detected": 20
+        },
+        "false_alarm": {
+          "events": 20,
+          "detected": 20
+        },
+        "normal": {
+          "events": 20,
+          "detected": 0
+        },
+        "sensor_fault": {
+          "events": 20,
+          "detected": 20
+        },
+        "traffic_spike": {
+          "events": 20,
+          "detected": 20
+        }
+      }
+    },
+    "decentralized_coordinator_failure": {
+      "events": 100,
+      "confusion_matrix": {
+        "TP": 60,
+        "TN": 20,
+        "FP": 20,
+        "FN": 0
+      },
+      "anomaly_accuracy": 0.8,
+      "precision": 0.75,
+      "recall_detection_rate": 1.0,
+      "false_alarms": 20,
+      "false_positive_rate": 0.5,
+      "threat_classification_accuracy_on_true_incidents": 1.0,
+      "response_ms_mean": 0.0224,
+      "response_ms_median": 0.0198,
+      "messages_total": 400,
+      "messages_per_event": 4,
+      "bytes_total": 51103,
+      "bytes_per_event": 511.03,
+      "graceful_fallback_rate": 1.0,
+      "containment_time_ms": null,
+      "containment_reason": "No containment was executed; all recommendations require human approval.",
+      "by_scenario": {
+        "communication_failure": {
+          "events": 20,
+          "detected": 20
+        },
+        "false_alarm": {
+          "events": 20,
+          "detected": 20
+        },
+        "normal": {
+          "events": 20,
+          "detected": 0
+        },
+        "sensor_fault": {
+          "events": 20,
+          "detected": 20
+        },
+        "traffic_spike": {
+          "events": 20,
+          "detected": 20
+        }
+      }
+    },
+    "centralized_coordinator_failure": {
+      "events": 100,
+      "confusion_matrix": {
+        "TP": 0,
+        "TN": 40,
+        "FP": 0,
+        "FN": 60
+      },
+      "anomaly_accuracy": 0.4,
+      "precision": null,
+      "recall_detection_rate": 0.0,
+      "false_alarms": 0,
+      "false_positive_rate": 0.0,
+      "threat_classification_accuracy_on_true_incidents": 0.0,
+      "response_ms_mean": 0.0048,
+      "response_ms_median": 0.0014,
+      "messages_total": 0,
+      "messages_per_event": 0,
+      "bytes_total": 0,
+      "bytes_per_event": 0,
+      "graceful_fallback_rate": 1.0,
+      "containment_time_ms": null,
+      "containment_reason": "No containment was executed; all recommendations require human approval.",
+      "by_scenario": {
+        "communication_failure": {
+          "events": 20,
+          "detected": 0
+        },
+        "false_alarm": {
+          "events": 20,
+          "detected": 0
+        },
+        "normal": {
+          "events": 20,
+          "detected": 0
+        },
+        "sensor_fault": {
+          "events": 20,
+          "detected": 0
+        },
+        "traffic_spike": {
+          "events": 20,
+          "detected": 0
+        }
+      }
+    },
+    "decentralized_threat_failure": {
+      "events": 100,
+      "confusion_matrix": {
+        "TP": 60,
+        "TN": 20,
+        "FP": 20,
+        "FN": 0
+      },
+      "anomaly_accuracy": 0.8,
+      "precision": 0.75,
+      "recall_detection_rate": 1.0,
+      "false_alarms": 20,
+      "false_positive_rate": 0.5,
+      "threat_classification_accuracy_on_true_incidents": 0.0,
+      "response_ms_mean": 0.0273,
+      "response_ms_median": 0.0159,
+      "messages_total": 300,
+      "messages_per_event": 3,
+      "bytes_total": 39843,
+      "bytes_per_event": 398.43,
+      "graceful_fallback_rate": 1.0,
+      "containment_time_ms": null,
+      "containment_reason": "No containment was executed; all recommendations require human approval.",
+      "by_scenario": {
+        "communication_failure": {
+          "events": 20,
+          "detected": 20
+        },
+        "false_alarm": {
+          "events": 20,
+          "detected": 20
+        },
+        "normal": {
+          "events": 20,
+          "detected": 0
+        },
+        "sensor_fault": {
+          "events": 20,
+          "detected": 20
+        },
+        "traffic_spike": {
+          "events": 20,
+          "detected": 20
+        }
+      }
+    }
+  }
+}
