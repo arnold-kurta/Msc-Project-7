@@ -1,0 +1,6 @@
+# Load a simulator-trained study model through a read-only mount.
+services:
+  anomaly:
+    command: ["worker", "--role", "anomaly", "--ml-model", "/models/model.json"]
+    volumes:
+      - ${IOT_ML_MODEL_PATH:-./results/course/study/model-20.json}:/models/model.json:ro

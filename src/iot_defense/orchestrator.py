@@ -18,21 +18,27 @@ class TransportMeter:
         self.bytes_sent += len(json.dumps(payload, sort_keys=True, ensure_ascii=False).encode("utf-8"))
 
 class Orchestrator:
-    def __init__(self, mode: str = "decentralized", failed_agents: set[str] | None = None):
+    def __init__(self, mode: str = "decentralized", failed_agents: set[str] | None = None,
+                 detector=None, threat_agent=None, transport=None):
         if mode not in ("centralized", "decentralized"):
             raise ValueError("Mode must be centralized or decentralized")
         self.mode = mode
         self.failed_agents = failed_agents or set()
+        if self.failed_agents - {"telemetry", "anomaly", "threat", "response", "coordinator"}:
+            raise ValueError("Unknown failed agent")
         self.telemetry = TelemetryAgent()
-        self.anomaly = AnomalyAgent()
-        self.threat = ThreatAgent()
+        self.anomaly = detector or AnomalyAgent()
+        self.threat = threat_agent or ThreatAgent()
         self.response = ResponseAgent()
+        self.transport_factory = transport or TransportMeter
 
     def process(self, event: Telemetry) -> Result:
         started = time.perf_counter_ns()
-        meter = TransportMeter()
+        meter = self.transport_factory()
         failures = sorted(self.failed_agents)
         degraded = bool(failures)
+        if hasattr(self.threat, "client"):
+            self.threat.client.last_metadata = {}
         # Single logical controller has a single point of failure in this model.
         if "coordinator" in self.failed_agents and self.mode == "centralized":
             detected, assessment = Detection(False, ("analysis_unavailable",), 0), Assessment("unknown", "unknown", "Coordinator unavailable")
@@ -56,7 +62,10 @@ class Orchestrator:
             if "threat" in self.failed_agents:
                 assessment = Assessment("unknown", "unknown", "Threat assessment unavailable")
             else:
-                assessment = self.threat.assess(detected)
+                if getattr(self.threat, "needs_telemetry", False):
+                    assessment = self.threat.assess(detected, data)
+                else:
+                    assessment = self.threat.assess(detected)
                 meter.send(asdict(assessment))
         if "response" in self.failed_agents:
             proposal = Recommendation("manual_review", "Response agent unavailable: notify a human operator.")
@@ -69,6 +78,9 @@ class Orchestrator:
             for stage in ("telemetry", "anomaly", "threat", "response"):
                 if "coordinator" not in self.failed_agents:
                     meter.send({"route": "coordinator", "stage": stage})
-        return Result(event, detected, assessment, proposal,
+        result = Result(event, detected, assessment, proposal,
                       meter.messages, meter.bytes_sent,
-                      (time.perf_counter_ns()-started)/1e6, failures, degraded, self.mode)
+                      (time.perf_counter_ns()-started)/1e6, failures, degraded or assessment.threat == "unknown", self.mode)
+        if hasattr(self.threat, "client"):
+            result.diagnostics = dict(self.threat.client.last_metadata)
+        return result

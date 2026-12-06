@@ -1,0 +1,80 @@
+{
+  "experiment": {
+    "transport": "mqtt",
+    "mode": "decentralized",
+    "dataset": {
+      "name": "project_simulator",
+      "seed": 20,
+      "per_scenario": 2
+    },
+    "approval": "human_required"
+  },
+  "metrics": {
+    "events": 10,
+    "confusion_matrix": {
+      "TP": 6,
+      "TN": 2,
+      "FP": 2,
+      "FN": 0
+    },
+    "anomaly_accuracy": 0.8,
+    "precision": 0.75,
+    "f1": 0.8571,
+    "threat_macro_f1": 0.8334,
+    "recall_detection_rate": 1.0,
+    "false_alarms": 2,
+    "false_positive_rate": 0.5,
+    "threat_classification_accuracy_on_true_incidents": 1.0,
+    "response_ms_mean": 220.3187,
+    "response_ms_median": 219.9373,
+    "response_ms_p95": 222.2228,
+    "task_completion_rate": 1.0,
+    "messages_total": 50,
+    "messages_per_event": 5,
+    "bytes_total": 35175,
+    "bytes_per_event": 3517.5,
+    "graceful_fallback_rate": 1.0,
+    "containment_time_ms": null,
+    "containment_reason": "No containment action was executed",
+    "recovery_ms_mean": null,
+    "actuator_attempts": 0,
+    "containment_success_rate_on_attempts": null,
+    "recovery_success_on_attempted_incidents": null,
+    "incident_recovery_rate": null,
+    "unnecessary_interventions": 0,
+    "llm_calls": 0,
+    "llm_total_tokens": 0,
+    "by_scenario": {
+      "communication_failure": {
+        "events": 2,
+        "detected": 2,
+        "false_alarms": 0,
+        "response_ms_mean": 219.8806
+      },
+      "false_alarm": {
+        "events": 2,
+        "detected": 2,
+        "false_alarms": 2,
+        "response_ms_mean": 222.027
+      },
+      "normal": {
+        "events": 2,
+        "detected": 0,
+        "false_alarms": 0,
+        "response_ms_mean": 219.7955
+      },
+      "sensor_fault": {
+        "events": 2,
+        "detected": 2,
+        "false_alarms": 0,
+        "response_ms_mean": 219.9839
+      },
+      "traffic_spike": {
+        "events": 2,
+        "detected": 2,
+        "false_alarms": 0,
+        "response_ms_mean": 219.9064
+      }
+    }
+  }
+}

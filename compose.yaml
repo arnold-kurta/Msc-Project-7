@@ -1,0 +1,74 @@
+x-agent: &agent
+  build: .
+  depends_on:
+    broker:
+      condition: service_healthy
+  environment: &agent-env
+    IOT_MQTT_HOST: broker
+    IOT_MODE: ${IOT_MODE:-decentralized}
+    IOT_DELAY_MS: ${IOT_DELAY_MS:-0}
+    IOT_JITTER_MS: ${IOT_JITTER_MS:-0}
+    IOT_DROP_RATE: ${IOT_DROP_RATE:-0}
+    IOT_NETWORK_SEED: ${IOT_NETWORK_SEED:-42}
+  networks: [test-lab]
+  read_only: true
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+
+services:
+  broker:
+    image: eclipse-mosquitto:2.0.22
+    volumes:
+      - ./docker/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    ports: ["127.0.0.1:${IOT_MQTT_PORT:-1883}:1883"]
+    networks: [test-lab]
+    healthcheck:
+      test: ["CMD", "mosquitto_pub", "-h", "localhost", "-t", "health", "-m", "ready"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+  telemetry:
+    <<: *agent
+    command: ["worker", "--role", "telemetry"]
+  anomaly:
+    <<: *agent
+    command: ["worker", "--role", "anomaly"]
+  threat:
+    <<: *agent
+    command: ["worker", "--role", "threat"]
+  response:
+    <<: *agent
+    command: ["worker", "--role", "response"]
+  coordinator:
+    <<: *agent
+    command: ["worker", "--role", "coordinator"]
+  simulator: &simulator
+    <<: *agent
+    profiles: [demo]
+    depends_on:
+      broker:
+        condition: service_healthy
+      telemetry:
+        condition: service_started
+      anomaly:
+        condition: service_started
+      threat:
+        condition: service_started
+      response:
+        condition: service_started
+      coordinator:
+        condition: service_started
+    command: ["mqtt-experiment", "--output", "/results/demo", "--seed", "${IOT_SIMULATION_SEED:-20}", "--per-scenario", "${IOT_PER_SCENARIO:-20}"]
+    volumes:
+      - lab-results:/results
+  recovery-experiment:
+    <<: *simulator
+    profiles: [recovery]
+    command: ["mqtt-experiment", "--output", "/results/recovery", "--seed", "${IOT_SIMULATION_SEED:-20}", "--per-scenario", "${IOT_PER_SCENARIO:-20}", "--simulate-approval"]
+
+networks:
+  test-lab:
+    internal: true
+
+volumes:
+  lab-results:

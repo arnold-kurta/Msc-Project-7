@@ -4,10 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "iot-multi-agent-defense"
-version = "0.1.0"
-description = "Safe, reproducible simulated multi-agent IoT protection research prototype"
+version = "0.2.0"
+description = "Reproducible multi-agent IoT protection experiments using a simulator and MQTT services"
 requires-python = ">=3.10"
 dependencies = []
+
+[project.optional-dependencies]
+mqtt = ["paho-mqtt==2.1.0"]
 
 [project.scripts]
 iot-defense = "iot_defense.cli:main"

@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "keys": [
+    "humidity_pct",
+    "loss_pct",
+    "online",
+    "packets_per_sec",
+    "temperature_c"
+  ],
+  "means": {
+    "humidity_pct": 50.69955,
+    "loss_pct": 11.4053,
+    "online": 0.8,
+    "packets_per_sec": 182.155,
+    "temperature_c": 38.87065
+  },
+  "scales": {
+    "humidity_pct": 8.603756754900733,
+    "loss_pct": 21.820915492022785,
+    "online": 0.4,
+    "packets_per_sec": 205.81389888683418,
+    "temperature_c": 30.424778028401455
+  },
+  "centroids": {
+    "communication_failure": {
+      "humidity_pct": 0.038814439960750693,
+      "loss_pct": 1.9204945830673419,
+      "online": -2.0,
+      "packets_per_sec": -0.698349337811385,
+      "temperature_c": -0.5082173478986728
+    },
+    "none": {
+      "humidity_pct": 0.001999126717546984,
+      "loss_pct": -0.4810316049222267,
+      "online": 0.4999999999999999,
+      "packets_per_sec": -0.20111615505014788,
+      "temperature_c": -0.4835088685369419
+    },
+    "sensor_fault": {
+      "humidity_pct": 0.15059700511197768,
+      "loss_pct": -0.4750281904436779,
+      "online": 0.4999999999999999,
+      "packets_per_sec": -0.6837730627579226,
+      "temperature_c": 1.9786044106486087
+    },
+    "traffic_spike": {
+      "humidity_pct": -0.1934096985078237,
+      "loss_pct": -0.4834031827792107,
+      "online": 0.4999999999999999,
+      "packets_per_sec": 1.7843547106696034,
+      "temperature_c": -0.5033693256760519
+    }
+  }
+}

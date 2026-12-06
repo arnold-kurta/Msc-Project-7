@@ -1,5 +1,7 @@
-"""Specialized, deterministic logical agents. No external LLM or unsafe actuator."""
+"""Deterministic telemetry, anomaly, threat assessment and response agents."""
 from __future__ import annotations
+from dataclasses import dataclass
+import math
 from .models import Assessment, Detection, Recommendation, Telemetry
 
 class TelemetryAgent:
@@ -9,16 +11,37 @@ class TelemetryAgent:
         # Never forward ground-truth labels to decision-making agents.
         return event.public()
 
+@dataclass(frozen=True)
+class Thresholds:
+    temperature_low: float = -10
+    temperature_high: float = 75
+    loss_pct: float = 20
+    packets_per_sec: float = 200
+
+    def __post_init__(self):
+        values = (self.temperature_low, self.temperature_high, self.loss_pct, self.packets_per_sec)
+        if not all(math.isfinite(v) for v in values):
+            raise ValueError("Thresholds must be finite")
+        if self.temperature_low >= self.temperature_high or not 0 <= self.loss_pct <= 100 or self.packets_per_sec <= 0:
+            raise ValueError("Invalid detector thresholds")
+
+
 class AnomalyAgent:
     name = "anomaly"
 
+    def __init__(self, thresholds: Thresholds | None = None):
+        self.thresholds = thresholds or Thresholds()
+
     def detect(self, data: dict) -> Detection:
         findings: list[str] = []
-        if data["temperature_c"] > 75 or data["temperature_c"] < -10:
+        t = self.thresholds
+        if all(data.get(key) is None for key in ("temperature_c", "online", "loss_pct", "packets_per_sec")):
+            raise ValueError("Telemetry contains no supported sensor or network measurements")
+        if data.get("temperature_c") is not None and (data["temperature_c"] > t.temperature_high or data["temperature_c"] < t.temperature_low):
             findings.append("temperature_out_of_range")
-        if not data["online"] or data["loss_pct"] > 20:
+        if data.get("online") is False or (data.get("loss_pct") is not None and data["loss_pct"] > t.loss_pct):
             findings.append("connectivity_failure")
-        if data["packets_per_sec"] > 200:
+        if data.get("packets_per_sec") is not None and data["packets_per_sec"] > t.packets_per_sec:
             findings.append("unusual_traffic")
         return Detection(bool(findings), tuple(findings), round(min(len(findings) / 3, 1), 3))
 
@@ -27,13 +50,16 @@ class ThreatAgent:
 
     def assess(self, detected: Detection) -> Assessment:
         findings = set(detected.findings)
+        for finding in detected.findings:
+            if finding.startswith("ml:"):
+                return Assessment(finding[3:], "medium", "Standardized nearest-centroid model prediction")
         if "connectivity_failure" in findings:
-            return Assessment("communication_failure", "high", "Device offline or packet loss above 20%")
+            return Assessment("communication_failure", "high", "Connectivity threshold exceeded")
         if "temperature_out_of_range" in findings:
             return Assessment("sensor_fault", "medium", "Sensor value outside plausible range")
         if "unusual_traffic" in findings:
-            return Assessment("traffic_spike", "medium", "Traffic above 200 packets/sec; verify scheduled bursts")
-        return Assessment("none", "none", "No rule threshold exceeded")
+            return Assessment("traffic_spike", "medium", "Traffic threshold exceeded; verify scheduled bursts")
+        return Assessment("none", "none", "No anomaly finding")
 
 class ResponseAgent:
     name = "response"
@@ -50,5 +76,5 @@ class ResponseAgent:
         return Recommendation(action, explanation, requires_approval=True, executed=False)
 
 class CoordinatorAgent:
+    """Coordinator role; routing behavior is defined by the orchestrator."""
     name = "coordinator"
-    # Implemented by orchestration class; no mutable hidden state.

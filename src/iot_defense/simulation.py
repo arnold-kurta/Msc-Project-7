@@ -1,4 +1,4 @@
-"""Deterministic, synthetic test telemetry: not a real dataset or MQTT feed."""
+"""Fixed-seed synthetic IoT telemetry and labelled fault scenarios."""
 from __future__ import annotations
 import random
 from .models import Telemetry
@@ -25,7 +25,7 @@ def make_event(scenario: str, index: int, rng: random.Random) -> Telemetry:
         pps = rng.randint(350, 700)
         truth = "traffic_spike"
     elif scenario == "false_alarm":
-        # Legitimate short burst (not malicious); deliberately tests specificity.
+        # A benign traffic burst evaluates detector specificity.
         pps = rng.randint(220, 275)
     return Telemetry(f"ev-{index:05d}", scenario, f"sensor-{index % 8:02d}",
                      temperature, humidity, pps, loss, online, truth != "none", truth)

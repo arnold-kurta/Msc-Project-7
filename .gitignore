@@ -5,3 +5,14 @@ __pycache__/
 .pytest_cache/
 build/
 dist/
+.deps/
+data/raw/
+*.sqlite*
+.env
+results/validation-*
+results/docker-validation/
+results/study/
+results/docker/
+results/mqtt*/
+results/recovery/
+results/course/study/events.jsonl
