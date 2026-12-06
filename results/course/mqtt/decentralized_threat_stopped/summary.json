@@ -1,0 +1,80 @@
+{
+  "experiment": {
+    "transport": "mqtt",
+    "mode": "decentralized",
+    "dataset": {
+      "name": "project_simulator",
+      "seed": 20,
+      "per_scenario": 2
+    },
+    "approval": "human_required"
+  },
+  "metrics": {
+    "events": 10,
+    "confusion_matrix": {
+      "TP": 0,
+      "TN": 4,
+      "FP": 0,
+      "FN": 6
+    },
+    "anomaly_accuracy": 0.4,
+    "precision": null,
+    "f1": 0.0,
+    "threat_macro_f1": 0,
+    "recall_detection_rate": 0.0,
+    "false_alarms": 0,
+    "false_positive_rate": 0.0,
+    "threat_classification_accuracy_on_true_incidents": 0.0,
+    "response_ms_mean": 1000.682,
+    "response_ms_median": 1000.6818,
+    "response_ms_p95": 1000.763,
+    "task_completion_rate": 0.0,
+    "messages_total": 10,
+    "messages_per_event": 1,
+    "bytes_total": 3955,
+    "bytes_per_event": 395.5,
+    "graceful_fallback_rate": 1.0,
+    "containment_time_ms": null,
+    "containment_reason": "No containment action was executed",
+    "recovery_ms_mean": null,
+    "actuator_attempts": 0,
+    "containment_success_rate_on_attempts": null,
+    "recovery_success_on_attempted_incidents": null,
+    "incident_recovery_rate": null,
+    "unnecessary_interventions": 0,
+    "llm_calls": 0,
+    "llm_total_tokens": 0,
+    "by_scenario": {
+      "communication_failure": {
+        "events": 2,
+        "detected": 0,
+        "false_alarms": 0,
+        "response_ms_mean": 1000.6986
+      },
+      "false_alarm": {
+        "events": 2,
+        "detected": 0,
+        "false_alarms": 0,
+        "response_ms_mean": 1000.6356
+      },
+      "normal": {
+        "events": 2,
+        "detected": 0,
+        "false_alarms": 0,
+        "response_ms_mean": 1000.7504
+      },
+      "sensor_fault": {
+        "events": 2,
+        "detected": 0,
+        "false_alarms": 0,
+        "response_ms_mean": 1000.6437
+      },
+      "traffic_spike": {
+        "events": 2,
+        "detected": 0,
+        "false_alarms": 0,
+        "response_ms_mean": 1000.6818
+      }
+    }
+  }
+}

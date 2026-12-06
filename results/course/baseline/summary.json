@@ -1,0 +1,350 @@
+{
+  "experiment": {
+    "seed": 20,
+    "per_scenario": 20,
+    "events_per_variant": 100,
+    "dataset": "synthetic"
+  },
+  "variants": {
+    "decentralized": {
+      "events": 100,
+      "confusion_matrix": {
+        "TP": 60,
+        "TN": 20,
+        "FP": 20,
+        "FN": 0
+      },
+      "anomaly_accuracy": 0.8,
+      "precision": 0.75,
+      "f1": 0.8571,
+      "threat_macro_f1": 0.8334,
+      "recall_detection_rate": 1.0,
+      "false_alarms": 20,
+      "false_positive_rate": 0.5,
+      "threat_classification_accuracy_on_true_incidents": 1.0,
+      "response_ms_mean": 0.0145,
+      "response_ms_median": 0.0121,
+      "response_ms_p95": 0.0229,
+      "task_completion_rate": 1.0,
+      "messages_total": 400,
+      "messages_per_event": 4,
+      "bytes_total": 49404,
+      "bytes_per_event": 494.04,
+      "graceful_fallback_rate": 1.0,
+      "containment_time_ms": null,
+      "containment_reason": "No containment action was executed",
+      "recovery_ms_mean": null,
+      "actuator_attempts": 0,
+      "containment_success_rate_on_attempts": null,
+      "recovery_success_on_attempted_incidents": null,
+      "incident_recovery_rate": null,
+      "unnecessary_interventions": 0,
+      "llm_calls": 0,
+      "llm_total_tokens": 0,
+      "by_scenario": {
+        "communication_failure": {
+          "events": 20,
+          "detected": 20,
+          "false_alarms": 0,
+          "response_ms_mean": 0.0172
+        },
+        "false_alarm": {
+          "events": 20,
+          "detected": 20,
+          "false_alarms": 20,
+          "response_ms_mean": 0.0134
+        },
+        "normal": {
+          "events": 20,
+          "detected": 0,
+          "false_alarms": 0,
+          "response_ms_mean": 0.0144
+        },
+        "sensor_fault": {
+          "events": 20,
+          "detected": 20,
+          "false_alarms": 0,
+          "response_ms_mean": 0.0152
+        },
+        "traffic_spike": {
+          "events": 20,
+          "detected": 20,
+          "false_alarms": 0,
+          "response_ms_mean": 0.0125
+        }
+      }
+    },
+    "centralized": {
+      "events": 100,
+      "confusion_matrix": {
+        "TP": 60,
+        "TN": 20,
+        "FP": 20,
+        "FN": 0
+      },
+      "anomaly_accuracy": 0.8,
+      "precision": 0.75,
+      "f1": 0.8571,
+      "threat_macro_f1": 0.8334,
+      "recall_detection_rate": 1.0,
+      "false_alarms": 20,
+      "false_positive_rate": 0.5,
+      "threat_classification_accuracy_on_true_incidents": 1.0,
+      "response_ms_mean": 0.0177,
+      "response_ms_median": 0.0173,
+      "response_ms_p95": 0.0192,
+      "task_completion_rate": 1.0,
+      "messages_total": 800,
+      "messages_per_event": 8,
+      "bytes_total": 67204,
+      "bytes_per_event": 672.04,
+      "graceful_fallback_rate": 1.0,
+      "containment_time_ms": null,
+      "containment_reason": "No containment action was executed",
+      "recovery_ms_mean": null,
+      "actuator_attempts": 0,
+      "containment_success_rate_on_attempts": null,
+      "recovery_success_on_attempted_incidents": null,
+      "incident_recovery_rate": null,
+      "unnecessary_interventions": 0,
+      "llm_calls": 0,
+      "llm_total_tokens": 0,
+      "by_scenario": {
+        "communication_failure": {
+          "events": 20,
+          "detected": 20,
+          "false_alarms": 0,
+          "response_ms_mean": 0.0179
+        },
+        "false_alarm": {
+          "events": 20,
+          "detected": 20,
+          "false_alarms": 20,
+          "response_ms_mean": 0.0178
+        },
+        "normal": {
+          "events": 20,
+          "detected": 0,
+          "false_alarms": 0,
+          "response_ms_mean": 0.0174
+        },
+        "sensor_fault": {
+          "events": 20,
+          "detected": 20,
+          "false_alarms": 0,
+          "response_ms_mean": 0.0179
+        },
+        "traffic_spike": {
+          "events": 20,
+          "detected": 20,
+          "false_alarms": 0,
+          "response_ms_mean": 0.0175
+        }
+      }
+    },
+    "decentralized_coordinator_failure": {
+      "events": 100,
+      "confusion_matrix": {
+        "TP": 60,
+        "TN": 20,
+        "FP": 20,
+        "FN": 0
+      },
+      "anomaly_accuracy": 0.8,
+      "precision": 0.75,
+      "f1": 0.8571,
+      "threat_macro_f1": 0.8334,
+      "recall_detection_rate": 1.0,
+      "false_alarms": 20,
+      "false_positive_rate": 0.5,
+      "threat_classification_accuracy_on_true_incidents": 1.0,
+      "response_ms_mean": 0.0123,
+      "response_ms_median": 0.0121,
+      "response_ms_p95": 0.0131,
+      "task_completion_rate": 1.0,
+      "messages_total": 400,
+      "messages_per_event": 4,
+      "bytes_total": 49404,
+      "bytes_per_event": 494.04,
+      "graceful_fallback_rate": 1.0,
+      "containment_time_ms": null,
+      "containment_reason": "No containment action was executed",
+      "recovery_ms_mean": null,
+      "actuator_attempts": 0,
+      "containment_success_rate_on_attempts": null,
+      "recovery_success_on_attempted_incidents": null,
+      "incident_recovery_rate": null,
+      "unnecessary_interventions": 0,
+      "llm_calls": 0,
+      "llm_total_tokens": 0,
+      "by_scenario": {
+        "communication_failure": {
+          "events": 20,
+          "detected": 20,
+          "false_alarms": 0,
+          "response_ms_mean": 0.0124
+        },
+        "false_alarm": {
+          "events": 20,
+          "detected": 20,
+          "false_alarms": 20,
+          "response_ms_mean": 0.0123
+        },
+        "normal": {
+          "events": 20,
+          "detected": 0,
+          "false_alarms": 0,
+          "response_ms_mean": 0.0121
+        },
+        "sensor_fault": {
+          "events": 20,
+          "detected": 20,
+          "false_alarms": 0,
+          "response_ms_mean": 0.0124
+        },
+        "traffic_spike": {
+          "events": 20,
+          "detected": 20,
+          "false_alarms": 0,
+          "response_ms_mean": 0.0121
+        }
+      }
+    },
+    "centralized_coordinator_failure": {
+      "events": 100,
+      "confusion_matrix": {
+        "TP": 0,
+        "TN": 40,
+        "FP": 0,
+        "FN": 60
+      },
+      "anomaly_accuracy": 0.4,
+      "precision": null,
+      "f1": 0.0,
+      "threat_macro_f1": 0,
+      "recall_detection_rate": 0.0,
+      "false_alarms": 0,
+      "false_positive_rate": 0.0,
+      "threat_classification_accuracy_on_true_incidents": 0.0,
+      "response_ms_mean": 0.0008,
+      "response_ms_median": 0.0008,
+      "response_ms_p95": 0.0009,
+      "task_completion_rate": 0.0,
+      "messages_total": 0,
+      "messages_per_event": 0,
+      "bytes_total": 0,
+      "bytes_per_event": 0,
+      "graceful_fallback_rate": 1.0,
+      "containment_time_ms": null,
+      "containment_reason": "No containment action was executed",
+      "recovery_ms_mean": null,
+      "actuator_attempts": 0,
+      "containment_success_rate_on_attempts": null,
+      "recovery_success_on_attempted_incidents": null,
+      "incident_recovery_rate": null,
+      "unnecessary_interventions": 0,
+      "llm_calls": 0,
+      "llm_total_tokens": 0,
+      "by_scenario": {
+        "communication_failure": {
+          "events": 20,
+          "detected": 0,
+          "false_alarms": 0,
+          "response_ms_mean": 0.0009
+        },
+        "false_alarm": {
+          "events": 20,
+          "detected": 0,
+          "false_alarms": 0,
+          "response_ms_mean": 0.0008
+        },
+        "normal": {
+          "events": 20,
+          "detected": 0,
+          "false_alarms": 0,
+          "response_ms_mean": 0.0008
+        },
+        "sensor_fault": {
+          "events": 20,
+          "detected": 0,
+          "false_alarms": 0,
+          "response_ms_mean": 0.0009
+        },
+        "traffic_spike": {
+          "events": 20,
+          "detected": 0,
+          "false_alarms": 0,
+          "response_ms_mean": 0.0008
+        }
+      }
+    },
+    "decentralized_threat_failure": {
+      "events": 100,
+      "confusion_matrix": {
+        "TP": 60,
+        "TN": 20,
+        "FP": 20,
+        "FN": 0
+      },
+      "anomaly_accuracy": 0.8,
+      "precision": 0.75,
+      "f1": 0.8571,
+      "threat_macro_f1": 0,
+      "recall_detection_rate": 1.0,
+      "false_alarms": 20,
+      "false_positive_rate": 0.5,
+      "threat_classification_accuracy_on_true_incidents": 0.0,
+      "response_ms_mean": 0.0099,
+      "response_ms_median": 0.0097,
+      "response_ms_p95": 0.0105,
+      "task_completion_rate": 0.0,
+      "messages_total": 300,
+      "messages_per_event": 3,
+      "bytes_total": 38584,
+      "bytes_per_event": 385.84,
+      "graceful_fallback_rate": 1.0,
+      "containment_time_ms": null,
+      "containment_reason": "No containment action was executed",
+      "recovery_ms_mean": null,
+      "actuator_attempts": 0,
+      "containment_success_rate_on_attempts": null,
+      "recovery_success_on_attempted_incidents": null,
+      "incident_recovery_rate": null,
+      "unnecessary_interventions": 0,
+      "llm_calls": 0,
+      "llm_total_tokens": 0,
+      "by_scenario": {
+        "communication_failure": {
+          "events": 20,
+          "detected": 20,
+          "false_alarms": 0,
+          "response_ms_mean": 0.0101
+        },
+        "false_alarm": {
+          "events": 20,
+          "detected": 20,
+          "false_alarms": 20,
+          "response_ms_mean": 0.01
+        },
+        "normal": {
+          "events": 20,
+          "detected": 0,
+          "false_alarms": 0,
+          "response_ms_mean": 0.0097
+        },
+        "sensor_fault": {
+          "events": 20,
+          "detected": 20,
+          "false_alarms": 0,
+          "response_ms_mean": 0.0099
+        },
+        "traffic_spike": {
+          "events": 20,
+          "detected": 20,
+          "false_alarms": 0,
+          "response_ms_mean": 0.0098
+        }
+      }
+    }
+  }
+}

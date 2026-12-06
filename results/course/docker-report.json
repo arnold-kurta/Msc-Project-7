@@ -1,0 +1,600 @@
+{
+  "timestamp_utc": "2026-12-06T00:53:56.518871+00:00",
+  "checks": [
+    {
+      "check": "docker_simulator_completed",
+      "passed": true
+    },
+    {
+      "check": "decentralized_healthy",
+      "passed": true
+    },
+    {
+      "check": "decentralized_coordinator_stopped",
+      "passed": true
+    },
+    {
+      "check": "centralized_with_injected_delay",
+      "passed": true
+    },
+    {
+      "check": "centralized_coordinator_stopped",
+      "passed": true
+    },
+    {
+      "check": "decentralized_threat_stopped",
+      "passed": true
+    },
+    {
+      "check": "decentralized_all_application_messages_dropped",
+      "passed": true
+    },
+    {
+      "check": "simulated_recovery_metrics",
+      "passed": true
+    }
+  ],
+  "scope": "Project-generated telemetry, a Docker simulator, Mosquitto and five agent services",
+  "experiments": {
+    "decentralized_healthy": {
+      "experiment": {
+        "transport": "mqtt",
+        "mode": "decentralized",
+        "dataset": {
+          "name": "project_simulator",
+          "seed": 20,
+          "per_scenario": 2
+        },
+        "approval": "human_required"
+      },
+      "metrics": {
+        "events": 10,
+        "confusion_matrix": {
+          "TP": 6,
+          "TN": 2,
+          "FP": 2,
+          "FN": 0
+        },
+        "anomaly_accuracy": 0.8,
+        "precision": 0.75,
+        "f1": 0.8571,
+        "threat_macro_f1": 0.8334,
+        "recall_detection_rate": 1.0,
+        "false_alarms": 2,
+        "false_positive_rate": 0.5,
+        "threat_classification_accuracy_on_true_incidents": 1.0,
+        "response_ms_mean": 221.086,
+        "response_ms_median": 219.9451,
+        "response_ms_p95": 223.9596,
+        "task_completion_rate": 1.0,
+        "messages_total": 50,
+        "messages_per_event": 5,
+        "bytes_total": 35175,
+        "bytes_per_event": 3517.5,
+        "graceful_fallback_rate": 1.0,
+        "containment_time_ms": null,
+        "containment_reason": "No containment action was executed",
+        "recovery_ms_mean": null,
+        "actuator_attempts": 0,
+        "containment_success_rate_on_attempts": null,
+        "recovery_success_on_attempted_incidents": null,
+        "incident_recovery_rate": null,
+        "unnecessary_interventions": 0,
+        "llm_calls": 0,
+        "llm_total_tokens": 0,
+        "by_scenario": {
+          "communication_failure": {
+            "events": 2,
+            "detected": 2,
+            "false_alarms": 0,
+            "response_ms_mean": 221.9244
+          },
+          "false_alarm": {
+            "events": 2,
+            "detected": 2,
+            "false_alarms": 2,
+            "response_ms_mean": 221.8978
+          },
+          "normal": {
+            "events": 2,
+            "detected": 0,
+            "false_alarms": 0,
+            "response_ms_mean": 219.7049
+          },
+          "sensor_fault": {
+            "events": 2,
+            "detected": 2,
+            "false_alarms": 0,
+            "response_ms_mean": 219.9494
+          },
+          "traffic_spike": {
+            "events": 2,
+            "detected": 2,
+            "false_alarms": 0,
+            "response_ms_mean": 221.9538
+          }
+        }
+      }
+    },
+    "decentralized_coordinator_stopped": {
+      "experiment": {
+        "transport": "mqtt",
+        "mode": "decentralized",
+        "dataset": {
+          "name": "project_simulator",
+          "seed": 20,
+          "per_scenario": 2
+        },
+        "approval": "human_required"
+      },
+      "metrics": {
+        "events": 10,
+        "confusion_matrix": {
+          "TP": 6,
+          "TN": 2,
+          "FP": 2,
+          "FN": 0
+        },
+        "anomaly_accuracy": 0.8,
+        "precision": 0.75,
+        "f1": 0.8571,
+        "threat_macro_f1": 0.8334,
+        "recall_detection_rate": 1.0,
+        "false_alarms": 2,
+        "false_positive_rate": 0.5,
+        "threat_classification_accuracy_on_true_incidents": 1.0,
+        "response_ms_mean": 220.3187,
+        "response_ms_median": 219.9373,
+        "response_ms_p95": 222.2228,
+        "task_completion_rate": 1.0,
+        "messages_total": 50,
+        "messages_per_event": 5,
+        "bytes_total": 35175,
+        "bytes_per_event": 3517.5,
+        "graceful_fallback_rate": 1.0,
+        "containment_time_ms": null,
+        "containment_reason": "No containment action was executed",
+        "recovery_ms_mean": null,
+        "actuator_attempts": 0,
+        "containment_success_rate_on_attempts": null,
+        "recovery_success_on_attempted_incidents": null,
+        "incident_recovery_rate": null,
+        "unnecessary_interventions": 0,
+        "llm_calls": 0,
+        "llm_total_tokens": 0,
+        "by_scenario": {
+          "communication_failure": {
+            "events": 2,
+            "detected": 2,
+            "false_alarms": 0,
+            "response_ms_mean": 219.8806
+          },
+          "false_alarm": {
+            "events": 2,
+            "detected": 2,
+            "false_alarms": 2,
+            "response_ms_mean": 222.027
+          },
+          "normal": {
+            "events": 2,
+            "detected": 0,
+            "false_alarms": 0,
+            "response_ms_mean": 219.7955
+          },
+          "sensor_fault": {
+            "events": 2,
+            "detected": 2,
+            "false_alarms": 0,
+            "response_ms_mean": 219.9839
+          },
+          "traffic_spike": {
+            "events": 2,
+            "detected": 2,
+            "false_alarms": 0,
+            "response_ms_mean": 219.9064
+          }
+        }
+      }
+    },
+    "centralized_with_injected_delay": {
+      "experiment": {
+        "transport": "mqtt",
+        "mode": "centralized",
+        "dataset": {
+          "name": "project_simulator",
+          "seed": 20,
+          "per_scenario": 2
+        },
+        "approval": "human_required"
+      },
+      "metrics": {
+        "events": 10,
+        "confusion_matrix": {
+          "TP": 6,
+          "TN": 2,
+          "FP": 2,
+          "FN": 0
+        },
+        "anomaly_accuracy": 0.8,
+        "precision": 0.75,
+        "f1": 0.8571,
+        "threat_macro_f1": 0.8334,
+        "recall_detection_rate": 1.0,
+        "false_alarms": 2,
+        "false_positive_rate": 0.5,
+        "threat_classification_accuracy_on_true_incidents": 1.0,
+        "response_ms_mean": 353.6322,
+        "response_ms_median": 351.573,
+        "response_ms_p95": 375.2891,
+        "task_completion_rate": 1.0,
+        "messages_total": 90,
+        "messages_per_event": 9,
+        "bytes_total": 83558,
+        "bytes_per_event": 8355.8,
+        "graceful_fallback_rate": 1.0,
+        "containment_time_ms": null,
+        "containment_reason": "No containment action was executed",
+        "recovery_ms_mean": null,
+        "actuator_attempts": 0,
+        "containment_success_rate_on_attempts": null,
+        "recovery_success_on_attempted_incidents": null,
+        "incident_recovery_rate": null,
+        "unnecessary_interventions": 0,
+        "llm_calls": 0,
+        "llm_total_tokens": 0,
+        "by_scenario": {
+          "communication_failure": {
+            "events": 2,
+            "detected": 2,
+            "false_alarms": 0,
+            "response_ms_mean": 347.1904
+          },
+          "false_alarm": {
+            "events": 2,
+            "detected": 2,
+            "false_alarms": 2,
+            "response_ms_mean": 347.0485
+          },
+          "normal": {
+            "events": 2,
+            "detected": 0,
+            "false_alarms": 0,
+            "response_ms_mean": 374.7656
+          },
+          "sensor_fault": {
+            "events": 2,
+            "detected": 2,
+            "false_alarms": 0,
+            "response_ms_mean": 351.0895
+          },
+          "traffic_spike": {
+            "events": 2,
+            "detected": 2,
+            "false_alarms": 0,
+            "response_ms_mean": 348.0671
+          }
+        }
+      }
+    },
+    "centralized_coordinator_stopped": {
+      "experiment": {
+        "transport": "mqtt",
+        "mode": "centralized",
+        "dataset": {
+          "name": "project_simulator",
+          "seed": 20,
+          "per_scenario": 2
+        },
+        "approval": "human_required"
+      },
+      "metrics": {
+        "events": 10,
+        "confusion_matrix": {
+          "TP": 0,
+          "TN": 4,
+          "FP": 0,
+          "FN": 6
+        },
+        "anomaly_accuracy": 0.4,
+        "precision": null,
+        "f1": 0.0,
+        "threat_macro_f1": 0,
+        "recall_detection_rate": 0.0,
+        "false_alarms": 0,
+        "false_positive_rate": 0.0,
+        "threat_classification_accuracy_on_true_incidents": 0.0,
+        "response_ms_mean": 1000.6828,
+        "response_ms_median": 1000.6652,
+        "response_ms_p95": 1000.8037,
+        "task_completion_rate": 0.0,
+        "messages_total": 10,
+        "messages_per_event": 1,
+        "bytes_total": 3935,
+        "bytes_per_event": 393.5,
+        "graceful_fallback_rate": 1.0,
+        "containment_time_ms": null,
+        "containment_reason": "No containment action was executed",
+        "recovery_ms_mean": null,
+        "actuator_attempts": 0,
+        "containment_success_rate_on_attempts": null,
+        "recovery_success_on_attempted_incidents": null,
+        "incident_recovery_rate": null,
+        "unnecessary_interventions": 0,
+        "llm_calls": 0,
+        "llm_total_tokens": 0,
+        "by_scenario": {
+          "communication_failure": {
+            "events": 2,
+            "detected": 0,
+            "false_alarms": 0,
+            "response_ms_mean": 1000.7607
+          },
+          "false_alarm": {
+            "events": 2,
+            "detected": 0,
+            "false_alarms": 0,
+            "response_ms_mean": 1000.6413
+          },
+          "normal": {
+            "events": 2,
+            "detected": 0,
+            "false_alarms": 0,
+            "response_ms_mean": 1000.6402
+          },
+          "sensor_fault": {
+            "events": 2,
+            "detected": 0,
+            "false_alarms": 0,
+            "response_ms_mean": 1000.6853
+          },
+          "traffic_spike": {
+            "events": 2,
+            "detected": 0,
+            "false_alarms": 0,
+            "response_ms_mean": 1000.6865
+          }
+        }
+      }
+    },
+    "decentralized_threat_stopped": {
+      "experiment": {
+        "transport": "mqtt",
+        "mode": "decentralized",
+        "dataset": {
+          "name": "project_simulator",
+          "seed": 20,
+          "per_scenario": 2
+        },
+        "approval": "human_required"
+      },
+      "metrics": {
+        "events": 10,
+        "confusion_matrix": {
+          "TP": 0,
+          "TN": 4,
+          "FP": 0,
+          "FN": 6
+        },
+        "anomaly_accuracy": 0.4,
+        "precision": null,
+        "f1": 0.0,
+        "threat_macro_f1": 0,
+        "recall_detection_rate": 0.0,
+        "false_alarms": 0,
+        "false_positive_rate": 0.0,
+        "threat_classification_accuracy_on_true_incidents": 0.0,
+        "response_ms_mean": 1000.682,
+        "response_ms_median": 1000.6818,
+        "response_ms_p95": 1000.763,
+        "task_completion_rate": 0.0,
+        "messages_total": 10,
+        "messages_per_event": 1,
+        "bytes_total": 3955,
+        "bytes_per_event": 395.5,
+        "graceful_fallback_rate": 1.0,
+        "containment_time_ms": null,
+        "containment_reason": "No containment action was executed",
+        "recovery_ms_mean": null,
+        "actuator_attempts": 0,
+        "containment_success_rate_on_attempts": null,
+        "recovery_success_on_attempted_incidents": null,
+        "incident_recovery_rate": null,
+        "unnecessary_interventions": 0,
+        "llm_calls": 0,
+        "llm_total_tokens": 0,
+        "by_scenario": {
+          "communication_failure": {
+            "events": 2,
+            "detected": 0,
+            "false_alarms": 0,
+            "response_ms_mean": 1000.6986
+          },
+          "false_alarm": {
+            "events": 2,
+            "detected": 0,
+            "false_alarms": 0,
+            "response_ms_mean": 1000.6356
+          },
+          "normal": {
+            "events": 2,
+            "detected": 0,
+            "false_alarms": 0,
+            "response_ms_mean": 1000.7504
+          },
+          "sensor_fault": {
+            "events": 2,
+            "detected": 0,
+            "false_alarms": 0,
+            "response_ms_mean": 1000.6437
+          },
+          "traffic_spike": {
+            "events": 2,
+            "detected": 0,
+            "false_alarms": 0,
+            "response_ms_mean": 1000.6818
+          }
+        }
+      }
+    },
+    "decentralized_all_application_messages_dropped": {
+      "experiment": {
+        "transport": "mqtt",
+        "mode": "decentralized",
+        "dataset": {
+          "name": "project_simulator",
+          "seed": 20,
+          "per_scenario": 2
+        },
+        "approval": "human_required"
+      },
+      "metrics": {
+        "events": 10,
+        "confusion_matrix": {
+          "TP": 0,
+          "TN": 4,
+          "FP": 0,
+          "FN": 6
+        },
+        "anomaly_accuracy": 0.4,
+        "precision": null,
+        "f1": 0.0,
+        "threat_macro_f1": 0,
+        "recall_detection_rate": 0.0,
+        "false_alarms": 0,
+        "false_positive_rate": 0.0,
+        "threat_classification_accuracy_on_true_incidents": 0.0,
+        "response_ms_mean": 1004.9495,
+        "response_ms_median": 1000.639,
+        "response_ms_p95": 1024.3429,
+        "task_completion_rate": 0.0,
+        "messages_total": 10,
+        "messages_per_event": 1,
+        "bytes_total": 3955,
+        "bytes_per_event": 395.5,
+        "graceful_fallback_rate": 1.0,
+        "containment_time_ms": null,
+        "containment_reason": "No containment action was executed",
+        "recovery_ms_mean": null,
+        "actuator_attempts": 0,
+        "containment_success_rate_on_attempts": null,
+        "recovery_success_on_attempted_incidents": null,
+        "incident_recovery_rate": null,
+        "unnecessary_interventions": 0,
+        "llm_calls": 0,
+        "llm_total_tokens": 0,
+        "by_scenario": {
+          "communication_failure": {
+            "events": 2,
+            "detected": 0,
+            "false_alarms": 0,
+            "response_ms_mean": 1000.6472
+          },
+          "false_alarm": {
+            "events": 2,
+            "detected": 0,
+            "false_alarms": 0,
+            "response_ms_mean": 1000.6238
+          },
+          "normal": {
+            "events": 2,
+            "detected": 0,
+            "false_alarms": 0,
+            "response_ms_mean": 1022.1601
+          },
+          "sensor_fault": {
+            "events": 2,
+            "detected": 0,
+            "false_alarms": 0,
+            "response_ms_mean": 1000.6729
+          },
+          "traffic_spike": {
+            "events": 2,
+            "detected": 0,
+            "false_alarms": 0,
+            "response_ms_mean": 1000.6436
+          }
+        }
+      }
+    },
+    "recovery": {
+      "experiment": {
+        "transport": "mqtt",
+        "mode": "decentralized",
+        "dataset": {
+          "name": "project_simulator",
+          "seed": 20,
+          "per_scenario": 2
+        },
+        "approval": "simulated_reviewer"
+      },
+      "metrics": {
+        "events": 10,
+        "confusion_matrix": {
+          "TP": 6,
+          "TN": 2,
+          "FP": 2,
+          "FN": 0
+        },
+        "anomaly_accuracy": 0.8,
+        "precision": 0.75,
+        "f1": 0.8571,
+        "threat_macro_f1": 0.8334,
+        "recall_detection_rate": 1.0,
+        "false_alarms": 2,
+        "false_positive_rate": 0.5,
+        "threat_classification_accuracy_on_true_incidents": 1.0,
+        "response_ms_mean": 221.0841,
+        "response_ms_median": 219.9322,
+        "response_ms_p95": 223.9184,
+        "task_completion_rate": 1.0,
+        "messages_total": 50,
+        "messages_per_event": 5,
+        "bytes_total": 35175,
+        "bytes_per_event": 3517.5,
+        "graceful_fallback_rate": 1.0,
+        "containment_time_ms": 770.8963,
+        "containment_reason": "Virtual test actuator with simulated reviewer",
+        "recovery_ms_mean": 870.8963,
+        "actuator_attempts": 8,
+        "containment_success_rate_on_attempts": 1.0,
+        "recovery_success_on_attempted_incidents": 1.0,
+        "incident_recovery_rate": 1.0,
+        "unnecessary_interventions": 2,
+        "llm_calls": 0,
+        "llm_total_tokens": 0,
+        "by_scenario": {
+          "communication_failure": {
+            "events": 2,
+            "detected": 2,
+            "false_alarms": 0,
+            "response_ms_mean": 219.9002
+          },
+          "false_alarm": {
+            "events": 2,
+            "detected": 2,
+            "false_alarms": 2,
+            "response_ms_mean": 219.8679
+          },
+          "normal": {
+            "events": 2,
+            "detected": 0,
+            "false_alarms": 0,
+            "response_ms_mean": 221.8355
+          },
+          "sensor_fault": {
+            "events": 2,
+            "detected": 2,
+            "false_alarms": 0,
+            "response_ms_mean": 221.8697
+          },
+          "traffic_spike": {
+            "events": 2,
+            "detected": 2,
+            "false_alarms": 0,
+            "response_ms_mean": 221.9473
+          }
+        }
+      }
+    }
+  }
+}

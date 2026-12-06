@@ -16,6 +16,10 @@ class PrototypeTests(unittest.TestCase):
         event = make_event("sensor_fault", 1, random.Random(0))
         self.assertNotIn("truth_anomaly", event.public())
         self.assertNotIn("truth_threat", event.public())
+        self.assertNotIn("scenario", event.public())
+        record = Orchestrator().process(event).as_record()
+        self.assertEqual(record["scenario"], "sensor_fault")
+        self.assertEqual(record["data_source"], "project_simulator")
 
     def test_failure_degradation(self):
         ev = make_event("traffic_spike", 1, random.Random(1))
@@ -39,6 +43,7 @@ class PrototypeTests(unittest.TestCase):
         stats = summarize([Orchestrator().process(e) for e in events])
         self.assertEqual(stats["confusion_matrix"], {"TP": 9, "TN": 3, "FP": 3, "FN": 0})
         self.assertIsNone(stats["containment_time_ms"])
+        self.assertEqual(stats["by_scenario"]["false_alarm"]["false_alarms"], 3)
 
 if __name__ == "__main__":
     unittest.main()

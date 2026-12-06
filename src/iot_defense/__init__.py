@@ -1,1 +1,1 @@
-"""IoT defense research prototype v0.1."""
+"""IoT defense research prototype v0.2."""
